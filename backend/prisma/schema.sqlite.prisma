@@ -1,0 +1,59 @@
+// SQLite schema for development (no database setup required)
+// To use: copy this to schema.prisma or rename schema.prisma to schema.postgres.prisma first
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String        @id @default(cuid())
+  email         String        @unique
+  password      String
+  name          String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  categories    Category[]
+  transactions  Transaction[]
+}
+
+model Category {
+  id            String        @id @default(cuid())
+  name          String
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  color         String?       @default("#f43f5e")
+  icon          String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  transactions  Transaction[]
+  
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model Transaction {
+  id            String        @id @default(cuid())
+  transactionId String        @unique // M-Pesa transaction ID
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount        Decimal
+  date          DateTime
+  description   String
+  party         String?
+  type          String        // INFLOW or OUTFLOW (SQLite doesn't support enums)
+  categoryId    String?
+  category      Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  
+  @@index([userId])
+  @@index([userId, date])
+  @@index([userId, categoryId])
+  @@index([transactionId])
+}
+
