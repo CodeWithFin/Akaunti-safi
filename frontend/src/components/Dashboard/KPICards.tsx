@@ -17,55 +17,48 @@ export default function KPICards({ summary }: KPICardsProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       {/* Total Income */}
-      <div className="glass-panel rounded-xl p-6 space-y-2">
+      <div className="bg-[#86efac] rounded-2xl border-2 border-black p-6 space-y-3 brutal-shadow hover:-translate-y-1 transition-transform">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-emerald-500" />
-            </div>
-            <span className="text-xs text-zinc-400 uppercase tracking-wider">Total Income</span>
+          <div className="w-12 h-12 bg-white rounded-lg border-2 border-black flex items-center justify-center">
+            <TrendingUp className="w-6 h-6 stroke-[1.5] text-black" />
           </div>
+          <span className="text-xs font-bold uppercase tracking-wider text-black/70">Total Income</span>
         </div>
-        <div className="text-3xl font-semibold text-white">{formatCurrency(summary.totalIncome)}</div>
-        <div className="text-xs text-zinc-500">{summary.transactionCount} transactions</div>
+        <div className="text-3xl font-bold text-black">{formatCurrency(summary.totalIncome)}</div>
+        <div className="text-xs font-bold text-black/70">{summary.transactionCount} transactions</div>
       </div>
 
       {/* Total Spending */}
-      <div className="glass-panel rounded-xl p-6 space-y-2">
+      <div className="bg-[#ff9ebb] rounded-2xl border-2 border-black p-6 space-y-3 brutal-shadow hover:-translate-y-1 transition-transform">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-lg bg-rose-500/20 flex items-center justify-center">
-              <TrendingDown className="w-5 h-5 text-rose-500" />
-            </div>
-            <span className="text-xs text-zinc-400 uppercase tracking-wider">Total Spending</span>
+          <div className="w-12 h-12 bg-white rounded-lg border-2 border-black flex items-center justify-center">
+            <TrendingDown className="w-6 h-6 stroke-[1.5] text-black" />
           </div>
+          <span className="text-xs font-bold uppercase tracking-wider text-black/70">Total Spending</span>
         </div>
-        <div className="text-3xl font-semibold text-white">{formatCurrency(summary.totalSpending)}</div>
-        <div className="text-xs text-zinc-500">{summary.transactionCount} transactions</div>
+        <div className="text-3xl font-bold text-black">{formatCurrency(summary.totalSpending)}</div>
+        <div className="text-xs font-bold text-black/70">{summary.transactionCount} transactions</div>
       </div>
 
       {/* Net Flow */}
-      <div className="glass-panel rounded-xl p-6 space-y-2">
+      <div className="bg-[#bfdbfe] rounded-2xl border-2 border-black p-6 space-y-3 brutal-shadow hover:-translate-y-1 transition-transform">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-              <DollarSign className="w-5 h-5 text-blue-500" />
-            </div>
-            <span className="text-xs text-zinc-400 uppercase tracking-wider">Net Flow</span>
+          <div className="w-12 h-12 bg-white rounded-lg border-2 border-black flex items-center justify-center">
+            <DollarSign className="w-6 h-6 stroke-[1.5] text-black" />
           </div>
+          <span className="text-xs font-bold uppercase tracking-wider text-black/70">Net Flow</span>
         </div>
         <div
-          className={`text-3xl font-semibold ${
-            summary.netFlow >= 0 ? 'text-emerald-500' : 'text-rose-500'
+          className={`text-3xl font-bold ${
+            summary.netFlow >= 0 ? 'text-green-700' : 'text-red-700'
           }`}
         >
           {formatCurrency(summary.netFlow)}
         </div>
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs font-bold text-black/70">
           {summary.netFlow >= 0 ? 'Positive' : 'Negative'} balance
         </div>
       </div>
     </div>
   );
 }
-

@@ -77,12 +77,12 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
   };
 
   return (
-    <div className="glass-panel rounded-xl p-6 space-y-4">
+    <div className="bg-white rounded-2xl border-2 border-black p-6 space-y-4 brutal-shadow">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-white">Transactions</h3>
+        <h3 className="text-xl font-bold text-black">Transactions</h3>
         <button
           onClick={() => setShowFilters(!showFilters)}
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900/50 border border-zinc-800 text-xs font-semibold text-zinc-400 hover:text-white hover:border-zinc-700 transition-all duration-300"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-black bg-white text-black text-sm font-bold brutal-shadow brutal-hover transition-all"
         >
           <Filter className="w-4 h-4" />
           Filters
@@ -90,12 +90,12 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
       </div>
 
       {showFilters && (
-        <div className="p-4 rounded-lg glass-panel border border-zinc-800 space-y-3">
+        <div className="p-4 rounded-xl bg-[#fde047] border-2 border-black space-y-3 brutal-shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono text-rose-500 uppercase tracking-wider">Filter Options</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-black">Filter Options</span>
             <button
               onClick={clearFilters}
-              className="text-xs text-rose-500 hover:text-rose-400 flex items-center gap-1 transition-colors"
+              className="text-xs text-black hover:text-zinc-700 flex items-center gap-1 transition-colors font-bold"
             >
               <X className="w-3 h-3" />
               Clear
@@ -103,11 +103,11 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs text-zinc-400 mb-2 font-medium">Category</label>
+              <label className="block text-xs font-bold text-black mb-2">Category</label>
               <select
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900/50 border border-zinc-800 text-white text-sm focus:outline-none focus:border-rose-500/50 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-white border-2 border-black text-black text-sm focus:outline-none focus:border-[#86efac] transition-all font-medium"
               >
                 <option value="">All Categories</option>
                 {categories.map((cat) => (
@@ -118,11 +118,11 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
               </select>
             </div>
             <div>
-              <label className="block text-xs text-zinc-400 mb-2 font-medium">Type</label>
+              <label className="block text-xs font-bold text-black mb-2">Type</label>
               <select
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value as 'INFLOW' | 'OUTFLOW' | '')}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900/50 border border-zinc-800 text-white text-sm focus:outline-none focus:border-rose-500/50 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-white border-2 border-black text-black text-sm focus:outline-none focus:border-[#86efac] transition-all font-medium"
               >
                 <option value="">All Types</option>
                 <option value="INFLOW">Income</option>
@@ -134,11 +134,11 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
       )}
 
       <div className="overflow-x-auto">
-        <table className="w-full">
+        <table className="w-full border-2 border-black">
           <thead>
-            <tr className="border-b border-zinc-800/50">
+            <tr className="bg-black text-white">
               <th
-                className="text-left py-4 px-4 text-xs text-zinc-400 font-mono uppercase tracking-wider cursor-pointer hover:text-white transition-colors"
+                className="text-left py-4 px-4 text-xs font-bold uppercase tracking-wider cursor-pointer hover:bg-zinc-800 transition-colors"
                 onClick={() => handleSort('date')}
               >
                 <div className="flex items-center gap-2">
@@ -151,12 +151,10 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
                     ))}
                 </div>
               </th>
-              <th className="text-left py-4 px-4 text-xs text-zinc-400 font-mono uppercase tracking-wider">
-                Description
-              </th>
-              <th className="text-left py-4 px-4 text-xs text-zinc-400 font-mono uppercase tracking-wider">Category</th>
+              <th className="text-left py-4 px-4 text-xs font-bold uppercase tracking-wider">Description</th>
+              <th className="text-left py-4 px-4 text-xs font-bold uppercase tracking-wider">Category</th>
               <th
-                className="text-right py-4 px-4 text-xs text-zinc-400 font-mono uppercase tracking-wider cursor-pointer hover:text-white transition-colors"
+                className="text-right py-4 px-4 text-xs font-bold uppercase tracking-wider cursor-pointer hover:bg-zinc-800 transition-colors"
                 onClick={() => handleSort('amount')}
               >
                 <div className="flex items-center justify-end gap-2">
@@ -174,7 +172,7 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
           <tbody>
             {filteredTransactions.length === 0 ? (
               <tr>
-                <td colSpan={4} className="text-center py-8 text-zinc-500 text-sm">
+                <td colSpan={4} className="text-center py-8 text-zinc-500 text-sm font-medium">
                   No transactions found
                 </td>
               </tr>
@@ -182,16 +180,16 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
               filteredTransactions.map((transaction) => (
                 <tr
                   key={transaction.id}
-                  className="border-b border-zinc-800/30 hover:bg-zinc-900/30 transition-all duration-200"
+                  className="border-b-2 border-black hover:bg-zinc-50 transition-all duration-200"
                 >
-                  <td className="py-3 px-4 text-sm text-zinc-300">
+                  <td className="py-3 px-4 text-sm font-medium text-black">
                     {format(new Date(transaction.date), 'MMM dd, yyyy')}
                   </td>
-                  <td className="py-3 px-4 text-sm text-white">{transaction.description}</td>
+                  <td className="py-3 px-4 text-sm font-bold text-black">{transaction.description}</td>
                   <td className="py-3 px-4">
                     {transaction.category ? (
                       <span
-                        className="inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs"
+                        className="inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-bold border border-black"
                         style={{
                           backgroundColor: `${transaction.category.color}20`,
                           color: transaction.category.color,
@@ -200,12 +198,12 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
                         {transaction.category.name}
                       </span>
                     ) : (
-                      <span className="text-xs text-zinc-500">Uncategorized</span>
+                      <span className="text-xs font-bold text-zinc-500">Uncategorized</span>
                     )}
                   </td>
                   <td
-                    className={`py-3 px-4 text-sm text-right font-medium ${
-                      transaction.type === 'INFLOW' ? 'text-emerald-500' : 'text-rose-500'
+                    className={`py-3 px-4 text-sm text-right font-bold ${
+                      transaction.type === 'INFLOW' ? 'text-green-700' : 'text-red-700'
                     }`}
                   >
                     {transaction.type === 'INFLOW' ? '+' : '-'}
@@ -218,10 +216,9 @@ export default function TransactionTable({ transactions, onUpdate }: Transaction
         </table>
       </div>
 
-      <div className="text-xs text-zinc-500 text-center">
+      <div className="text-xs font-bold text-zinc-600 text-center">
         Showing {filteredTransactions.length} of {transactions.length} transactions
       </div>
     </div>
   );
 }
-

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Wallet } from 'lucide-react';
 
 export default function SignIn() {
   const [email, setEmail] = useState('');
@@ -29,47 +29,48 @@ export default function SignIn() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center px-6 relative">
-      <div className="max-w-md w-full glass-panel rounded-xl p-8 space-y-6">
-        <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-8 h-8 rounded-full border border-rose-500/50 flex items-center justify-center relative overflow-hidden">
-              <div className="absolute inset-0 bg-rose-500/20 blur-sm"></div>
-              <div className="w-2 h-2 bg-white rounded-full"></div>
+    <div className="min-h-screen w-full bg-[#fffdf7] flex items-center justify-center px-6 py-12">
+      <div className="max-w-md w-full bg-white rounded-2xl border-2 border-black brutal-shadow-lg p-8 space-y-6">
+        <div className="text-center space-y-4">
+          <Link to="/" className="flex items-center justify-center gap-2 group">
+            <div className="w-10 h-10 bg-[#86efac] rounded-lg border-2 border-black flex items-center justify-center brutal-shadow-sm group-hover:rotate-6 transition-transform">
+              <Wallet className="w-6 h-6 stroke-[1.5]" />
             </div>
-            <span className="text-lg font-semibold tracking-tighter text-white">AKAUNTI SAFI</span>
+            <span className="text-xl font-bold tracking-tight">SpendsIn</span>
+          </Link>
+          <div>
+            <h1 className="text-3xl font-medium tracking-tight text-black">Welcome Back</h1>
+            <p className="text-sm text-zinc-600 mt-2">Sign in to track your finances</p>
           </div>
-          <h1 className="text-3xl font-semibold tracking-tight text-white">Welcome Back</h1>
-          <p className="text-sm text-zinc-400">Sign in to track your M-Pesa finances</p>
         </div>
 
         {error && (
-          <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-sm text-rose-400">
+          <div className="p-4 rounded-xl bg-red-50 border-2 border-red-500 text-sm text-red-700 font-bold">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-xs text-zinc-400 mb-2">Email</label>
+            <label className="block text-sm font-bold text-black mb-2">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 rounded-lg bg-zinc-900/50 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-rose-500/50 transition-colors"
+              className="w-full px-4 py-3 rounded-lg bg-white border-2 border-black text-black placeholder-zinc-500 focus:outline-none focus:border-[#86efac] transition-all font-medium"
               placeholder="you@example.com"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-zinc-400 mb-2">Password</label>
+            <label className="block text-sm font-bold text-black mb-2">Password</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-4 py-3 rounded-lg bg-zinc-900/50 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-rose-500/50 transition-colors"
+              className="w-full px-4 py-3 rounded-lg bg-white border-2 border-black text-black placeholder-zinc-500 focus:outline-none focus:border-[#86efac] transition-all font-medium"
               placeholder="••••••••"
             />
           </div>
@@ -77,20 +78,20 @@ export default function SignIn() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-12 px-6 rounded-lg bg-white text-black text-sm font-semibold hover:bg-rose-500 hover:text-white transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full h-12 px-6 rounded-xl bg-black text-white text-sm font-bold border-2 border-black brutal-shadow brutal-hover transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {loading ? 'Signing in...' : 'Sign In'}
             {!loading && <ArrowRight className="w-4 h-4" />}
           </button>
         </form>
 
-        <div className="text-center text-sm text-zinc-500">
-          Don't have an account?{' '}
-          <Link to="/signup" className="text-rose-500 hover:text-rose-400 transition-colors">
+        <div className="text-center text-sm font-medium text-zinc-600">
+          Don&apos;t have an account?{' '}
+          <Link to="/signup" className="text-black font-bold hover:underline decoration-2 underline-offset-4">
             Sign up
           </Link>
           {' · '}
-          <Link to="/" className="text-zinc-500 hover:text-zinc-400 transition-colors">
+          <Link to="/" className="text-zinc-600 hover:text-black transition-colors">
             Back to home
           </Link>
         </div>
@@ -98,4 +99,3 @@ export default function SignIn() {
     </div>
   );
 }
-

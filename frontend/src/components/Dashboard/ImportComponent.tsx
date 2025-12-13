@@ -131,27 +131,27 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
   };
 
   return (
-    <div className="glass-panel rounded-xl p-6 space-y-4">
+    <div className="bg-white rounded-2xl border-2 border-black p-6 space-y-4 brutal-shadow">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-rose-500/20 flex items-center justify-center">
-          <Upload className="w-5 h-5 text-rose-500" />
+        <div className="w-12 h-12 bg-[#ff9ebb] rounded-lg border-2 border-black flex items-center justify-center">
+          <Upload className="w-6 h-6 stroke-[1.5] text-black" />
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-white">Import M-Pesa Transactions</h3>
-          <span className="text-[10px] px-2 py-0.5 rounded border border-zinc-700 text-zinc-400 bg-zinc-800/50 uppercase tracking-wide inline-block mt-1">
+          <h3 className="text-xl font-bold text-black">Import M-Pesa Transactions</h3>
+          <span className="text-xs font-bold px-2 py-0.5 rounded border-2 border-black bg-[#fde047] text-black uppercase tracking-wide inline-block mt-1">
             Parse & Import
           </span>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-zinc-800">
+      <div className="flex items-center gap-2 border-b-2 border-black">
         <button
           onClick={() => setActiveTab('paste')}
-          className={`px-4 py-2 text-xs font-semibold transition-colors border-b-2 ${
+          className={`px-4 py-2 text-sm font-bold transition-all border-b-2 ${
             activeTab === 'paste'
-              ? 'border-rose-500 text-white'
-              : 'border-transparent text-zinc-400 hover:text-white'
+              ? 'border-black text-black'
+              : 'border-transparent text-zinc-500 hover:text-black'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -161,10 +161,10 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
         </button>
         <button
           onClick={() => setActiveTab('file')}
-          className={`px-4 py-2 text-xs font-semibold transition-colors border-b-2 ${
+          className={`px-4 py-2 text-sm font-bold transition-all border-b-2 ${
             activeTab === 'file'
-              ? 'border-rose-500 text-white'
-              : 'border-transparent text-zinc-400 hover:text-white'
+              ? 'border-black text-black'
+              : 'border-transparent text-zinc-500 hover:text-black'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -177,20 +177,20 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
       {/* Paste Tab */}
       {activeTab === 'paste' && (
         <div className="space-y-4">
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm font-medium text-zinc-600">
             Paste your M-Pesa SMS message here. The system will automatically parse and import the transaction.
           </p>
-          
+
           <div className="space-y-3">
             <textarea
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
               onPaste={handlePaste}
               placeholder="Paste M-Pesa SMS message here...&#10;&#10;Example:&#10;RM0.00 Confirmed. You have received Ksh100.00 from JOHN DOE 254712345678 on 1/1/2024 at 10:30 AM. New M-PESA balance is Ksh500.00. Transaction cost, Ksh0.00. Transaction ID: ABC123XYZ"
-              className="w-full h-32 px-4 py-3 rounded-lg bg-zinc-900/50 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-rose-500/50 transition-colors resize-none font-mono text-sm"
+              className="w-full h-32 px-4 py-3 rounded-lg bg-white border-2 border-black text-black placeholder-zinc-500 focus:outline-none focus:border-[#86efac] transition-all resize-none font-mono text-sm font-medium"
               disabled={pasteLoading}
             />
-            
+
             <div className="flex items-center justify-between">
               <button
                 onClick={() => {
@@ -198,14 +198,14 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
                   setParsedPreview(null);
                   setMessage(null);
                 }}
-                className="text-xs text-zinc-500 hover:text-zinc-400 transition-colors"
+                className="text-sm font-bold text-zinc-600 hover:text-black transition-colors"
               >
                 Clear
               </button>
               <button
                 onClick={handleParse}
                 disabled={!pasteText.trim() || pasteLoading}
-                className="px-6 py-2.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-rose-500 hover:text-white transition-all duration-300 shadow-lg shadow-white/10 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                className="px-6 py-2.5 rounded-lg bg-black text-white text-sm font-bold border-2 border-black brutal-shadow brutal-hover transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {pasteLoading ? (
                   <>
@@ -224,45 +224,43 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
 
           {/* Parsed Preview */}
           {parsedPreview && (
-            <div className="mt-4 p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20 space-y-3">
+            <div className="mt-4 p-4 rounded-xl bg-[#86efac] border-2 border-black space-y-3 brutal-shadow-sm">
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5 text-emerald-400" />
-                <span className="text-sm font-semibold text-emerald-400">Parsed Transaction</span>
+                <CheckCircle className="w-5 h-5 text-black" />
+                <span className="text-sm font-bold text-black">Parsed Transaction</span>
               </div>
-              <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="grid grid-cols-2 gap-3 text-sm font-bold">
                 <div>
-                  <span className="text-zinc-400">Type:</span>
-                  <span className={`ml-2 font-medium ${parsedPreview.type === 'INFLOW' ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  <span className="text-black/70">Type:</span>
+                  <span className={`ml-2 ${parsedPreview.type === 'INFLOW' ? 'text-green-700' : 'text-red-700'}`}>
                     {parsedPreview.type === 'INFLOW' ? 'Income' : 'Expense'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-400">Amount:</span>
-                  <span className="ml-2 font-medium text-white">
-                    Ksh{parsedPreview.amount.toFixed(2)}
-                  </span>
+                  <span className="text-black/70">Amount:</span>
+                  <span className="ml-2 text-black">Ksh{parsedPreview.amount.toFixed(2)}</span>
                 </div>
                 <div>
-                  <span className="text-zinc-400">Date:</span>
-                  <span className="ml-2 font-medium text-white">
+                  <span className="text-black/70">Date:</span>
+                  <span className="ml-2 text-black">
                     {new Date(parsedPreview.date).toLocaleDateString()}
                   </span>
                 </div>
                 {parsedPreview.party && (
                   <div>
-                    <span className="text-zinc-400">Party:</span>
-                    <span className="ml-2 font-medium text-white">{parsedPreview.party}</span>
+                    <span className="text-black/70">Party:</span>
+                    <span className="ml-2 text-black">{parsedPreview.party}</span>
                   </div>
                 )}
                 <div className="col-span-2">
-                  <span className="text-zinc-400">Description:</span>
-                  <span className="ml-2 font-medium text-white">{parsedPreview.description}</span>
+                  <span className="text-black/70">Description:</span>
+                  <span className="ml-2 text-black">{parsedPreview.description}</span>
                 </div>
               </div>
               <button
                 onClick={handleImportParsed}
                 disabled={pasteLoading}
-                className="w-full px-6 py-2.5 rounded-full bg-emerald-500 text-white text-sm font-semibold hover:bg-emerald-600 transition-all duration-300 shadow-lg shadow-emerald-900/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full px-6 py-2.5 rounded-lg bg-black text-white text-sm font-bold border-2 border-black brutal-shadow brutal-hover transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {pasteLoading ? (
                   <>
@@ -284,9 +282,9 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
       {/* File Upload Tab */}
       {activeTab === 'file' && (
         <div className="space-y-4">
-          <p className="text-sm text-zinc-400">
-            Upload a TXT or CSV file containing your M-Pesa SMS messages. The system will automatically
-            parse and categorize your transactions.
+          <p className="text-sm font-medium text-zinc-600">
+            Upload a TXT or CSV file containing your M-Pesa SMS messages. The system will automatically parse and
+            categorize your transactions.
           </p>
 
           <div className="flex items-center gap-4">
@@ -298,9 +296,9 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
                 className="hidden"
                 disabled={loading}
               />
-              <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 transition-all duration-300 backdrop-blur-sm">
-                <FileText className="w-5 h-5 text-zinc-400" />
-                <span className="text-sm text-zinc-300 font-medium">
+              <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-white border-2 border-black hover:border-[#86efac] transition-all font-medium">
+                <FileText className="w-5 h-5 text-black" />
+                <span className="text-sm text-black font-bold">
                   {file ? file.name : 'Choose file...'}
                 </span>
               </div>
@@ -309,7 +307,7 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
             <button
               onClick={handleImport}
               disabled={!file || loading}
-              className="px-6 py-3 rounded-full bg-white text-black text-sm font-semibold hover:bg-rose-500 hover:text-white transition-all duration-300 shadow-lg shadow-white/10 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-6 py-3 rounded-lg bg-black text-white text-sm font-bold border-2 border-black brutal-shadow brutal-hover transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               {loading ? (
                 <>
@@ -329,10 +327,10 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
 
       {message && (
         <div
-          className={`p-3 rounded-lg flex items-center gap-2 text-sm ${
+          className={`p-4 rounded-xl border-2 border-black flex items-center gap-2 text-sm font-bold ${
             message.type === 'success'
-              ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-              : 'bg-rose-500/10 border border-rose-500/20 text-rose-400'
+              ? 'bg-[#86efac] text-black'
+              : 'bg-red-50 text-red-700 border-red-500'
           }`}
         >
           {message.type === 'success' ? (
@@ -346,4 +344,3 @@ export default function ImportComponent({ onImport }: ImportComponentProps) {
     </div>
   );
 }
-

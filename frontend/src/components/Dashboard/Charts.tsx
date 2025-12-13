@@ -29,8 +29,8 @@ export default function Charts({ breakdown, trend }: ChartsProps) {
   return (
     <>
       {/* Spending Breakdown Pie Chart */}
-      <div className="glass-panel rounded-xl p-6">
-        <h3 className="text-lg font-semibold text-white mb-4">Spending Breakdown</h3>
+      <div className="bg-white rounded-2xl border-2 border-black p-6 brutal-shadow">
+        <h3 className="text-xl font-bold text-black mb-4">Spending Breakdown</h3>
         {breakdown.breakdown.length > 0 ? (
           <div className="space-y-4">
             <ResponsiveContainer width="100%" height={300}>
@@ -54,64 +54,64 @@ export default function Charts({ breakdown, trend }: ChartsProps) {
             </ResponsiveContainer>
             <div className="grid grid-cols-2 gap-2">
               {breakdown.breakdown.map((item, index) => (
-                <div key={index} className="flex items-center gap-2 text-xs">
+                <div key={index} className="flex items-center gap-2 text-sm font-bold">
                   <div
-                    className="w-3 h-3 rounded-full"
+                    className="w-4 h-4 rounded border border-black"
                     style={{ backgroundColor: COLORS[index % COLORS.length] }}
                   ></div>
-                  <span className="text-zinc-400">{item.name}</span>
-                  <span className="text-white font-medium ml-auto">{formatCurrency(item.amount)}</span>
+                  <span className="text-zinc-700">{item.name}</span>
+                  <span className="text-black ml-auto">{formatCurrency(item.amount)}</span>
                 </div>
               ))}
             </div>
           </div>
         ) : (
-          <div className="flex items-center justify-center h-[300px] text-zinc-500">
+          <div className="flex items-center justify-center h-[300px] text-zinc-500 font-medium">
             No spending data available
           </div>
         )}
       </div>
 
       {/* Historical Trend Line Chart */}
-      <div className="glass-panel rounded-xl p-6">
-        <h3 className="text-lg font-semibold text-white mb-4">Monthly Trend (12 Months)</h3>
+      <div className="bg-white rounded-2xl border-2 border-black p-6 brutal-shadow">
+        <h3 className="text-xl font-bold text-black mb-4">Monthly Trend (12 Months)</h3>
         {trendData.length > 0 ? (
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={trendData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
-              <XAxis dataKey="month" stroke="#71717a" style={{ fontSize: '12px' }} />
-              <YAxis stroke="#71717a" style={{ fontSize: '12px' }} tickFormatter={formatCurrency} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#d4d4d8" />
+              <XAxis dataKey="month" stroke="#18181b" style={{ fontSize: '12px', fontWeight: 'bold' }} />
+              <YAxis stroke="#18181b" style={{ fontSize: '12px', fontWeight: 'bold' }} tickFormatter={formatCurrency} />
               <Tooltip formatter={(value: number) => formatCurrency(value)} />
               <Legend />
               <Line
                 type="monotone"
                 dataKey="income"
                 stroke="#10b981"
-                strokeWidth={2}
+                strokeWidth={3}
                 name="Income"
-                dot={{ fill: '#10b981', r: 3 }}
+                dot={{ fill: '#10b981', r: 4 }}
               />
               <Line
                 type="monotone"
                 dataKey="spending"
                 stroke="#f43f5e"
-                strokeWidth={2}
+                strokeWidth={3}
                 name="Spending"
-                dot={{ fill: '#f43f5e', r: 3 }}
+                dot={{ fill: '#f43f5e', r: 4 }}
               />
               <Line
                 type="monotone"
                 dataKey="net"
-                stroke="#38bdf8"
-                strokeWidth={2}
+                stroke="#3b82f6"
+                strokeWidth={3}
                 name="Net Flow"
-                dot={{ fill: '#38bdf8', r: 3 }}
+                dot={{ fill: '#3b82f6', r: 4 }}
                 strokeDasharray="5 5"
               />
             </LineChart>
           </ResponsiveContainer>
         ) : (
-          <div className="flex items-center justify-center h-[300px] text-zinc-500">
+          <div className="flex items-center justify-center h-[300px] text-zinc-500 font-medium">
             No trend data available
           </div>
         )}
@@ -119,4 +119,3 @@ export default function Charts({ breakdown, trend }: ChartsProps) {
     </>
   );
 }
-
